@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2025-12-16T10:58:26.566Z",
+  "count": 10,
+  "wallets": [
+    {
+      "index": 0,
+      "address": "0x0Eb6cbf4bF527F023D877370c6bB2eF6382BC375",
+      "privateKey": "0x91e97b516117ef4b21db11ee853d96b7136425347c4c1098ef452b40b62895bb"
+    },
+    {
+      "index": 1,
+      "address": "0xF7A52645a036aDe8B11b791Bb252B0778E0FE71b",
+      "privateKey": "0x8e8619ff31659d5e74c2fbc5e426687898f3394dac85daa8c39b317b0b92ff36"
+    },
+    {
+      "index": 2,
+      "address": "0xcF0A1b37B8EAec6a2Aef95C6BA3375a6B978Be2f",
+      "privateKey": "0x69e7a0f5dbc0e7e3ae6ac294f63259927d51d28c2f65657245f7e244d38c7fbe"
+    },
+    {
+      "index": 3,
+      "address": "0xb617C7c05404cB796282412f5f8d1D4AaA9eF70B",
+      "privateKey": "0xd629294bbfd39134c86381476e3b5b552ab292c30d561e92a2651806c032c1c6"
+    },
+    {
+      "index": 4,
+      "address": "0x2D7e3d37f6779E51295b112A77fcf57F61ACa503",
+      "privateKey": "0xb4a4c03dcd9aa967cb3a190341bbe17d663cb4448c00acbe5aa042c71ae7c714"
+    },
+    {
+      "index": 5,
+      "address": "0xB8b81A7Eef4B644a650891864219925F6eab1A3b",
+      "privateKey": "0x11d4520061baa63de32034bea9d8d43defab0e55045ee2837d3301788ba66cc1"
+    },
+    {
+      "index": 6,
+      "address": "0xEB86FD6f028A6BEe58112e4385F3a4157b6b5c91",
+      "privateKey": "0xc3c14238cb142a7e0e1cd5f2ce50cd905a2a168ff2329ce87981a9e0f4c80218"
+    },
+    {
+      "index": 7,
+      "address": "0x5D38b0EE797466E77dEA853757eD7b68bff05A2C",
+      "privateKey": "0x9acffd4af7f96430be50f1ce16c435fab17bf85fd91e909ce3fffdf2a3dee862"
+    },
+    {
+      "index": 8,
+      "address": "0x751e5E831a699881ca5864E03A4fb85b9d67D70B",
+      "privateKey": "0x54df0d7ebcdd1e288b548a5c8f29cf7a01b3d9167829a5cc3534f0fdfcc9b709"
+    },
+    {
+      "index": 9,
+      "address": "0xA5BeA751fad49d25d3cd5754a86ACc202a015F93",
+      "privateKey": "0xbdf6e13e15b7de4c2633847a31a01095df1713359e0cce5faa8c1871dfe6fad6"
+    }
+  ]
+}

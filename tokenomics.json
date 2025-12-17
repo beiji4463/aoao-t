@@ -1,0 +1,90 @@
+{
+  "token": {
+    "name": "AOAO-T",
+    "symbol": "AOAO",
+    "decimals": 18,
+    "totalSupply": "1000000000"
+  },
+
+  "vesting": {
+    "launchpool": {
+      "beneficiary": "0x0bDAE548aA0ec4862343b622Ba10221d3C254AE0",
+      "startTimestamp": 1765447641,
+      "cliffDuration": 0,
+      "vestingDuration": 1826,
+      "totalAmount": "150000000"
+    },
+
+    "teamPhase1": {
+      "beneficiary": "0x69cCAed96a7ba1d2b8c093A81645e19f2fB61BE4",
+      "startTimestamp": 1765447641,
+      "cliffDuration": 0,
+      "vestingDuration": 365,
+      "totalAmount": "2000000"
+    },
+
+    "teamPhase2": {
+      "beneficiary": "0xB8D6d1ACb18A054f58F43833959A9cd51B5eF34F",
+      "startTimestamp": 1765447641,
+      "cliffDuration": 365,
+      "vestingDuration": 1095,
+      "totalAmount": "98000000"
+    },
+
+    "airdrop": {
+      "beneficiary": "0x327792e57E4caBc6f44e4Fe1C941451c532745F6",
+      "startTimestamp": 1765447641,
+      "cliffDuration": 60,
+      "vestingDuration": 305,
+      "totalAmount": "50000000"
+    },
+
+    "privateSale": {
+      "startTimestamp": 1765447641,
+      "totalAmount": "350000000",
+      "users": [
+        {
+          "address": "0x14D092fcB4f986834f6e87D84a414Bf3977e1DDB",
+          "allocation": "1000",
+          "cliffDuration": 90,
+          "vestingDuration": 180
+        },
+        {
+          "address": "0x24D092fcB4f986834f6e87D84a414Bf3977e1DDB",
+          "allocation": "1200",
+          "cliffDuration": 120,
+          "vestingDuration": 180
+        },
+        {
+          "address": "0x34D092fcB4f986834f6e87D84a414Bf3977e1DDB",
+          "allocation": "1300",
+          "cliffDuration": 90,
+          "vestingDuration": 200
+        },
+        {
+          "address": "0x44D092fcB4f986834f6e87D84a414Bf3977e1DDB",
+          "allocation": "3000",
+          "cliffDuration": 100,
+          "vestingDuration": 210
+        },
+        {
+          "address": "0x54D092fcB4f986834f6e87D84a414Bf3977e1DDB",
+          "allocation": "1000",
+          "cliffDuration": 90,
+          "vestingDuration": 180
+        }
+      ]
+    }
+  },
+
+  "treasury": {
+    "navBackstop": {
+      "address": "0x6d140DD4047ff6FCEe483bd44102055fB9De1B11",
+      "amount": "250000000"
+    },
+    "ecosystem": {
+      "address": "0x2031Cd249F6C2Ba5F151B7b46E080Ecb39858b56",
+      "amount": "100000000"
+    }
+  }
+}
