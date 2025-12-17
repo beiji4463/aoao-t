@@ -1,109 +1,251 @@
-<<<<<<< HEAD
-# aoao-token
+# AOAO Token
 
+[![Solidity](https://img.shields.io/badge/Solidity-0.8.28-blue)](https://soliditylang.org/)
+[![Hardhat](https://img.shields.io/badge/Hardhat-2.26.3-yellow)](https://hardhat.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+A production-ready ERC20 token with a comprehensive vesting system supporting multiple allocation pools, cliff periods, and daily-truncated linear vesting schedules.
 
-## Getting started
+## Overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+AOAO Token implements a complete tokenomics distribution system with:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- **ERC20 Token**: Fixed supply of 1,000,000,000 AOAO tokens
+- **Vesting Contracts**: Five distinct vesting pools for different stakeholder groups
+- **Treasury Allocations**: Direct transfers for NAV backstop and ecosystem funds
 
-## Add your files
+### Tokenomics Distribution
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+| Allocation | Amount | Percentage | Cliff | Vesting Duration |
+|------------|--------|------------|-------|------------------|
+| Private Sale | 350,000,000 | 35% | 90-180 days* | 180-365 days* |
+| NAV Backstop | 250,000,000 | 25% | - | Immediate |
+| Launchpool | 150,000,000 | 15% | 0 days | 1,826 days (~5 years) |
+| Ecosystem | 100,000,000 | 10% | - | Immediate |
+| Team Phase 2 | 98,000,000 | 9.8% | 365 days | 1,095 days (3 years) |
+| Airdrop | 50,000,000 | 5% | 60 days | 305 days |
+| Team Phase 1 | 2,000,000 | 0.2% | 0 days | 365 days (1 year) |
+
+\* *Private sale participants have individually configured cliff and vesting periods*
+
+## Architecture
 
 ```
-cd existing_repo
-git remote add origin https://dbgit.debitsite.com/dex-chain/aoao-token.git
-git branch -M main
-git push -uf origin main
+contracts/
+├── token/
+│   ├── aoao-t.sol              # AOAO_T ERC20 token
+│   └── ERC20/                  # ERC20 implementation
+├── vesting/
+│   ├── interfaces/
+│   │   ├── ILinearVesting.sol      # Linear vesting interface
+│   │   └── IPrivateSaleVesting.sol # Private sale interface
+│   ├── base/
+│   │   ├── LinearVestingBase.sol       # Single-beneficiary vesting logic
+│   │   └── PrivateSaleVestingBase.sol  # Multi-user vesting logic
+│   ├── linear/
+│   │   ├── LaunchpoolVesting.sol   # Launchpool allocation
+│   │   ├── TeamPhase1Vesting.sol   # Team phase 1 allocation
+│   │   ├── TeamPhase2Vesting.sol   # Team phase 2 allocation
+│   │   └── AirdropVesting.sol      # Airdrop allocation
+│   └── private/
+│       └── PrivateSaleVesting.sol  # Private sale with per-user config
 ```
 
-## Integrate with your tools
+### Vesting Model
 
-- [ ] [Set up project integrations](https://dbgit.debitsite.com/dex-chain/aoao-token/-/settings/integrations)
+The vesting system implements a **daily-truncated linear vesting** model:
 
-## Collaborate with your team
+- Vesting calculations are based on complete UTC days, not continuous time
+- Tokens vest proportionally over the vesting duration after the cliff period
+- The cliff day itself releases 0 tokens
+- Only fully elapsed days after cliff are counted toward vesting
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```
+Timeline:
+|------ Cliff ------|------------- Vesting Duration --------------|
+     (0 tokens)              (linear daily release)
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+vestedAmount = (totalAmount * elapsedDays) / vestingDuration
+```
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd aoao-token
+
+# Install dependencies
+npm install
+
+# Create environment file
+cp .env.example .env
+# Edit .env with your configuration
+```
+
+## Configuration
+
+Create a `.env` file with the following variables:
+
+```env
+MAINNET_RPC_URL=<your-mainnet-rpc-url>
+SEPOLIA_RPC_URL=<your-sepolia-rpc-url>
+PRIVATE_KEY=<deployer-private-key>
+ETHERSCAN_API_KEY=<etherscan-api-key>
+TOTAL_SUPPLY=1000000000
+```
+
+Customize `tokenomics.json` to configure:
+- Token metadata (name, symbol, decimals)
+- Vesting schedules for each pool
+- Beneficiary addresses
+- Treasury allocation addresses
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Compile Contracts
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+npx hardhat compile
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Run Tests
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```bash
+npx hardhat test
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Deploy
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Deploy all contracts in sequence:
+
+```bash
+npx hardhat run scripts/deploy/deploy_all.js --network <network>
+```
+
+Or deploy individually:
+
+```bash
+# Deploy token
+npx hardhat run scripts/deploy/deploy_token.js --network <network>
+
+# Deploy vesting contracts
+npx hardhat run scripts/deploy/deploy_launchpool_vesting.js --network <network>
+npx hardhat run scripts/deploy/deploy_team_phase1_vesting.js --network <network>
+npx hardhat run scripts/deploy/deploy_team_phase2_vesting.js --network <network>
+npx hardhat run scripts/deploy/deploy_airdrop_vesting.js --network <network>
+npx hardhat run scripts/deploy/deploy_private_sale_vesting.js --network <network>
+
+# Transfer tokens to vesting contracts
+npx hardhat run scripts/utils/transfer_to_vesting.js --network <network>
+```
+
+### Verify Contracts
+
+```bash
+npx hardhat run scripts/verify/verify_all.js --network <network>
+```
+
+### Manage Private Sale Users
+
+Add a single user:
+
+```bash
+npx hardhat add_user_info \
+  --user <address> \
+  --allocation <amount> \
+  --lockdays <cliff-days> \
+  --vestingdays <vesting-days> \
+  --network <network>
+```
+
+Batch add users via script:
+
+```bash
+npx hardhat run scripts/utils/batch_set_user_info.js --network <network>
+```
+
+## Contract Interfaces
+
+### ILinearVesting
+
+Single-beneficiary linear vesting interface for launchpool, team, and airdrop allocations.
+
+```solidity
+interface ILinearVesting {
+    function token() external view returns (address);
+    function beneficiary() external view returns (address);
+    function startTimestamp() external view returns (uint256);
+    function cliffDuration() external view returns (uint256);
+    function vestingDuration() external view returns (uint256);
+    function totalAmount() external view returns (uint256);
+    function released() external view returns (uint256);
+    function vestedAmount(uint256 timestamp) external view returns (uint256);
+    function releasable() external view returns (uint256);
+    function release() external;
+}
+```
+
+### IPrivateSaleVesting
+
+Multi-user vesting interface for private sale participants with individually configured schedules.
+
+```solidity
+interface IPrivateSaleVesting {
+    function startTimestamp() external view returns (uint256);
+    function allocationOf(address user) external view returns (uint256);
+    function releasedOf(address user) external view returns (uint256);
+    function cliffOf(address user) external view returns (uint256);
+    function vestingDurationOf(address user) external view returns (uint256);
+    function vestedAmount(address user, uint256 timestamp) external view returns (uint256);
+    function releasable(address user) external view returns (uint256);
+    function claim() external;
+}
+```
+
+## Security Considerations
+
+- **Immutable Parameters**: Linear vesting contracts have immutable vesting parameters set at deployment
+- **Owner Controls**: Private sale user management is restricted to contract owner via OpenZeppelin's `Ownable`
+- **Input Validation**: All constructors and setters validate inputs (non-zero addresses, valid durations, etc.)
+- **Cliff/Vesting Bounds**: Private sale enforces cliff (90-180 days) and vesting (180-365 days) boundaries
+- **Transfer Safety**: Token transfers use `require` statements to ensure success
+
+## Testing
+
+The test suite includes:
+
+- **Unit Tests**: Individual contract functionality
+- **Behavior Tests**: Shared linear vesting behavior across all vesting contracts
+- **Edge Cases**: Cliff boundaries, vesting end, multiple claims, user isolation
+
+```bash
+# Run all tests
+npx hardhat test
+
+# Run specific test file
+npx hardhat test test/PrivateSaleVesting.test.js
+
+# Run with gas reporting
+REPORT_GAS=true npx hardhat test
+```
+
+## Networks
+
+| Network | Chain ID | Configuration |
+|---------|----------|---------------|
+| Hardhat | 31337 | Local development |
+| Localhost | 31337 | Local node |
+| Sepolia | 11155111 | Ethereum testnet |
+| Mainnet | 1 | Ethereum mainnet |
+
+## Dependencies
+
+- [Hardhat](https://hardhat.org/) - Development environment
+- [OpenZeppelin Contracts](https://openzeppelin.com/contracts/) - `Ownable` access control
+- [Ethers.js](https://docs.ethers.org/) - Ethereum library
+- [Chai](https://www.chaijs.com/) - Assertion library
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
-=======
-# Sample Hardhat Project
-
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.
-
-Try running some of the following tasks:
-
-```shell
-npx hardhat help
-npx hardhat test
-REPORT_GAS=true npx hardhat test
-npx hardhat node
-npx hardhat ignition deploy ./ignition/modules/Lock.js
-```
->>>>>>> 2f81ca0... code completed
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2025-12-17T08:09:49.095Z",
+  "count": 10,
+  "wallets": [
+    {
+      "index": 0,
+      "address": "0xA955b18a9e5FfBa315239e3CD0b350093b3FA50d",
+      "privateKey": "0x123ed7b284d80e75f6845bd28271cf0c23ab6f07773cc5d91fcc579668b71cc4"
+    },
+    {
+      "index": 1,
+      "address": "0x87833A0003e3549731AceF1149Ede6f27Dd69A8E",
+      "privateKey": "0x8fb3ee3d7bd660299446a3861680aee7c5b988bc94eb76aaddb3c3d65abf66e6"
+    },
+    {
+      "index": 2,
+      "address": "0x4f6DCE16da958D54eaFefeB89B8aDbB1Fc08252f",
+      "privateKey": "0xe8c85b25ac67140950b341bd6cb0b8d4c5ca63778d17313d165c4809de2266bb"
+    },
+    {
+      "index": 3,
+      "address": "0x017CaEC2E24eD5E2aE5c24D994d0710425f287dB",
+      "privateKey": "0x5b223fbd3468f3ac69500bbdccbac4e2eb88359fefb4d5c0af3cc95798ccf065"
+    },
+    {
+      "index": 4,
+      "address": "0xb3d33C5c68266FFB5Cd16521013507173b929a83",
+      "privateKey": "0x561852c5ca97799db5ab82993a587b50169fb4aabaa73ceec9f46a59922443eb"
+    },
+    {
+      "index": 5,
+      "address": "0xc8615Fb847673676bF685290E44fC1B5A157422A",
+      "privateKey": "0x9afd988628f6f8317b5089286c77d4c50b908cd1933eba6882750a132f925272"
+    },
+    {
+      "index": 6,
+      "address": "0xba1D377ff8985C425aABd4B1be9A37DcbD119541",
+      "privateKey": "0xb1514f0567a9e268914061d63a0eeb6b76a52097b0ea9e65c33e2dcf85e67ebe"
+    },
+    {
+      "index": 7,
+      "address": "0xbA2aB807911eeCeF2a4507007FB75Ee3475391A8",
+      "privateKey": "0xa96bb758994997dcf602137201a92c44d98f04718772970770d0a194456fbe4e"
+    },
+    {
+      "index": 8,
+      "address": "0x7099988327b2bB58e5Bc55055492C590d8A137c7",
+      "privateKey": "0xefa23432e6b562c421c37368499aa726e4658bd5dbe814d566d858b2ba9f9010"
+    },
+    {
+      "index": 9,
+      "address": "0xF0caA5C12F2B8317BD4A629A88b6420c561cB3Be",
+      "privateKey": "0x808261c181fb1fd7703074be434bfb6de55e28bec425633840f541c074876b2a"
+    }
+  ]
+}
